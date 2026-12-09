@@ -1,0 +1,23 @@
+
+# Python virtual environment
+.venv/
+venv/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Keep the example environment file
+!.env.example
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# SQLite database
+*.db
+*.sqlite3
+
+# Testing and development
+.pytest_cache/
+.vscode/

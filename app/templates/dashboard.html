@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SOAR Security Dashboard</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+
+  <body>
+    <div class="container">
+      <header>
+        <h1>SOAR Security Dashboard</h1>
+        <p>Security Automation and Orchestration</p>
+      </header>
+
+      <section class="stats">
+        <div class="card">
+          <h3>Total Threat Alerts</h3>
+          <p>{{ total_alerts }}</p>
+        </div>
+
+        <div class="card danger">
+          <h3>High Severity Alerts</h3>
+          <p>{{ high_alerts }}</p>
+        </div>
+
+        <div class="card success">
+          <h3>Simulated Blocked IPs</h3>
+          <p>{{ total_blocked }}</p>
+        </div>
+
+        <div class="card">
+          <h3>Audit Logs</h3>
+          <p>{{ total_audit }}</p>
+        </div>
+      </section>
+
+      <section class="panel approval-panel">
+        <h2>Administrator Approval</h2>
+        <p>Enter the administrator token to verify authorization.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %} {% if
+        messages %} {% for category, message in messages %}
+        <div class="alert-message {{ category }}">{{ message }}</div>
+        {% endfor %} {% endif %} {% endwith %}
+
+        <form action="{{ url_for('approve_response') }}" method="POST">
+          <label for="admin_token">Administrator Token</label>
+          <input
+            type="password"
+            id="admin_token"
+            name="admin_token"
+            placeholder="Enter administrator token"
+            required
+          />
+
+          <button type="submit">Verify Approval</button>
+        </form>
+      </section>
+
+      <section class="charts">
+        <div class="panel">
+          <h2>Threat Severity Distribution</h2>
+          <canvas id="severityChart"></canvas>
+        </div>
+
+        <div class="panel">
+          <h2>Response Actions Distribution</h2>
+          <canvas id="actionChart"></canvas>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Recent Threat Alerts</h2>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Source IP</th>
+              <th>Event Type</th>
+              <th>Severity</th>
+              <th>Status</th>
+              <th>Created At</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for alert in alerts %}
+            <tr>
+              <td>{{ alert[0] }}</td>
+              <td>{{ alert[1] }}</td>
+              <td>
+                <span class="severity">{{ alert[2] }}</span>
+              </td>
+              <td>{{ alert[3] }}</td>
+              <td>{{ alert[4] }}</td>
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="5">No threat alerts found.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+
+      <section class="panel">
+        <h2>Simulated Blocked IP Addresses</h2>
+
+        <table>
+          <thead>
+            <tr>
+              <th>IP Address</th>
+              <th>Reason</th>
+              <th>Blocked At</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for item in blocked_ips %}
+            <tr>
+              <td>{{ item[0] }}</td>
+              <td>{{ item[1] }}</td>
+              <td>{{ item[2] }}</td>
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="3">No blocked IPs found.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+
+      <footer>SOAR Project - Network Security 2026</footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+      const severityLabels = {{ severity_labels | tojson }};
+      const severityValues = {{ severity_values | tojson }};
+
+      const actionLabels = {{ action_labels | tojson }};
+      const actionValues = {{ action_values | tojson }};
+
+      new Chart(document.getElementById("severityChart"), {
+          type: "doughnut",
+          data: {
+              labels: severityLabels,
+              datasets: [{
+                  label: "Threat Alerts",
+                  data: severityValues,
+                  backgroundColor: ["#dc2626", "#f59e0b", "#16a34a"]
+              }]
+          },
+          options: {
+              responsive: true,
+              plugins: {
+                  legend: {
+                      position: "bottom"
+                  }
+              }
+          }
+      });
+
+      new Chart(document.getElementById("actionChart"), {
+          type: "bar",
+          data: {
+              labels: actionLabels,
+              datasets: [{
+                  label: "Number of Actions",
+                  data: actionValues,
+                  backgroundColor: "#2563eb"
+              }]
+          },
+          options: {
+              responsive: true,
+              indexAxis: "y",
+              scales: {
+                  x: {
+                      beginAtZero: true,
+                      ticks: {
+                          precision: 0
+                      }
+                  }
+              }
+          }
+      });
+    </script>
+  </body>
+</html>
