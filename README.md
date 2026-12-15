@@ -91,7 +91,7 @@ SOAR-Project/
 ### Step 1: Clone the repository
 
 ```bash
-git clone <REPOSITORY_URL>
+git clone https://github.com/trangb2306688-create/SOAR-Project.git
 cd SOAR-Project
 ```
 
