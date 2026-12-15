@@ -172,7 +172,11 @@ This project is developed for educational and demonstration purposes.
 
 **Academic Year:** 2026
 
+<<<<<<< HEAD
 **Team Members:**
 Le Thuy Trang - B2306688 (Team Leader)
 Lam Thi My An - B2306654 (Team Member)
 Pham Nguyen Tuong Vy - B2206025 (Team Member)
+=======
+**Team Members:** Le Thuy Trang, Lam Thi My An, Pham Nguyen Tuong Vy
+>>>>>>> 5aa7288ef7a759af31a7a8dfbcc1f74dff2c605e
