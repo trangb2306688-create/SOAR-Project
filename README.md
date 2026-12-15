@@ -172,4 +172,4 @@ This project is developed for educational and demonstration purposes.
 
 **Academic Year:** 2026
 
-**Team Members:**
+**Team Members:** Le Thuy Trang, Lam Thi My An, Pham Nguyen Tuong Vy
